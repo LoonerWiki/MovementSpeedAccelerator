@@ -73,6 +73,8 @@ jobs:
           printf '%s %s (%s)\nCommit: %s\n\nCopy %s to the same path under your game folder with BepInEx 5 installed.\n' \
             "$PLUGIN" "$version" "$label" "$GITHUB_SHA" "$dll" > "$PLUGIN.txt"
           zip -q "dist/$archive" "$dll" "$PLUGIN.txt"
+          zip -q -MM -j "dist/$archive" MovementSpeedAccelerator/README.md 'MovementSpeedAccelerator/Wiki tan Money.webp'
+          unzip -p "dist/$archive" README.md | cmp - MovementSpeedAccelerator/README.md
           cd dist
           unzip -t "$archive"
           sha512sum "$archive" > "$archive.sha512"
